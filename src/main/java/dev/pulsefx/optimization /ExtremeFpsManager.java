@@ -68,7 +68,7 @@ public final class ExtremeFpsManager {
                 options.getCloudRenderMode().getValue();
 
         oldGraphicsMode =
-                options.getGraphicsMode().getValue();
+                options.getPreset().getValue();
 
         // Уменьшаем количество загружаемых чанков.
         options.getViewDistance().setValue(6);
@@ -90,10 +90,8 @@ public final class ExtremeFpsManager {
                 CloudRenderMode.OFF
         );
 
-        // Используем быструю графику.
-        options.getGraphicsMode().setValue(
-                GraphicsMode.FAST
-        );
+        // Используем быстрый графический пресет.
+        options.applyGraphicsMode(GraphicsMode.FAST);
 
         applied = true;
     }
@@ -133,9 +131,10 @@ public final class ExtremeFpsManager {
                 oldCloudMode
         );
 
-        options.getGraphicsMode().setValue(
-                oldGraphicsMode
-        );
+        // Восстанавливаем прежний графический пресет.
+        if (oldGraphicsMode != null) {
+            options.applyGraphicsMode(oldGraphicsMode);
+        }
 
         applied = false;
 
