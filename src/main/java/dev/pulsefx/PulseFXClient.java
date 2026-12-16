@@ -45,14 +45,12 @@ public final class PulseFXClient implements ClientModInitializer {
 
     private static int autoClickTicks = 0;
 
-    // ЦВЕТА ЧАТА: создание текста с заданным цветом.
     private static Text colored(String text, int color) {
         return Text.literal(text).styled(style ->
                 style.withColor(TextColor.fromRgb(color & 0xFFFFFF))
         );
     }
 
-    // КОМАНДА INFO: вывод подсказки при отсутствии названия функции.
     private static void sendInfoUsage(
             net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource source) {
 
@@ -70,7 +68,6 @@ public final class PulseFXClient implements ClientModInitializer {
         source.sendFeedback(secondLine);
     }
 
-    // КОМАНДА INFO: поиск функции и вывод её описания.
     private static void sendFeatureInfo(
             net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource source,
             String name) {
@@ -111,13 +108,11 @@ public final class PulseFXClient implements ClientModInitializer {
         VisualEffects.register();
         RenderWindows.register();
 
-        // КОМАНДЫ PULSEFX.
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) ->
 
                 dispatcher.register(
                         ClientCommandManager.literal("pulsefx")
 
-                                // КОМАНДА FRIEND: управление списком друзей.
                                 .then(ClientCommandManager.literal("friend")
 
                                         .then(ClientCommandManager.literal("add")
@@ -169,16 +164,13 @@ public final class PulseFXClient implements ClientModInitializer {
                                                 }))
                                 )
 
-                                // КОМАНДА INFO: информация о функциях PulseFX.
                                 .then(ClientCommandManager.literal("info")
 
-                                        // /pulsefx info
                                         .executes(ctx -> {
                                             sendInfoUsage(ctx.getSource());
                                             return 1;
                                         })
 
-                                        // /pulsefx info Target ESP
                                         .then(ClientCommandManager.argument(
                                                 "feature",
                                                 StringArgumentType.greedyString()
@@ -191,7 +183,6 @@ public final class PulseFXClient implements ClientModInitializer {
                 )
         );
 
-        // КЛАВИША МЕНЮ: Right Shift.
         menuKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                 "key.pulsefx.open_menu",
                 InputUtil.Type.KEYSYM,
@@ -201,7 +192,6 @@ public final class PulseFXClient implements ClientModInitializer {
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
 
-            // ОТКРЫТИЕ И ЗАКРЫТИЕ МЕНЮ.
             while (menuKey.wasPressed()) {
                 if (client.currentScreen == null) {
                     client.setScreen(new PulseScreen());
@@ -210,7 +200,6 @@ public final class PulseFXClient implements ClientModInitializer {
                 }
             }
 
-            // KEYBINDS: обработка назначенных клавиш функций.
             if (client.getWindow() != null && client.currentScreen == null) {
 
                 for (var feature : FeatureManager.all()) {
@@ -233,15 +222,12 @@ public final class PulseFXClient implements ClientModInitializer {
                 heldBinds.clear();
             }
 
-            // EXTREME FPS.
             ExtremeFpsManager.update(client);
 
-            // ОБЩАЯ ПРОВЕРКА ВОЗМОЖНОСТИ ИСПОЛЬЗОВАНИЯ КЛИКЕРА.
             boolean canClick = client.player != null
                     && client.interactionManager != null
                     && client.currentScreen == null;
 
-            // AUTO CLICKER.
             Feature autoClicker = FeatureManager.find("Auto Clicker")
                     .orElse(null);
 
@@ -269,4 +255,4 @@ public final class PulseFXClient implements ClientModInitializer {
 
         PulseHud.register();
     }
-        }
+}
