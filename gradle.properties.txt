@@ -1,0 +1,12 @@
+
+org.gradle.jvmargs=-Xmx2G
+org.gradle.parallel=true
+
+minecraft_version=1.21.10
+yarn_mappings=1.21.10+build.2
+loader_version=0.17.2
+fabric_api_version=0.137.0+1.21.10
+
+mod_version=BETA-1.21.10-fabric
+maven_group=dev.pulsefx
+archives_base_name=PulseFX
