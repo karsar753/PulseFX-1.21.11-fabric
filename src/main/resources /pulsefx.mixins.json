@@ -1,0 +1,28 @@
+
+{
+  "required": true,
+  "package": "dev.pulsefx.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "NoFireOverlayMixin",
+    "ZoomMixin",
+    "HeldItemRendererMixin",
+    "FastExpMixin",
+    "AutoClickerInvoker",
+    "HitColorMixin",
+    "TotemTrackerMixin",
+    "KillTrackerMixin",
+    "ItemPhysicsMixin",
+    "ParticleOptimizerMixin",
+    "EntityOptimizerMixin",
+    "WeatherOptimizerMixin",
+    "AnimationOptimizerMixin",
+    "SmartOptimizerMixin",
+    "ChunkOptimizerMixin",
+    "FPSOptimizerMixin",
+    "ItemEntityOutlineMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
