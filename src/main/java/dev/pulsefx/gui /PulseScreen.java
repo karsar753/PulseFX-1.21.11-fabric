@@ -464,8 +464,9 @@ public final class PulseScreen extends Screen {
                     204, 234, 264, 294, 324
             };
             case "No Fire", "Target Info", "Item Cooldown", "Potions List",
-                                     "Armor Display", "Hit Color", "Totem Tracker", "Kill Tracker", "Fast EXP", "Zoom",
-                    "Particle Optimizer", "Entity Optimizer", "Weather Optimizer",
+                 "Armor Display", "Hit Color", "Totem Tracker", "Kill Tracker", 
+                 "Fast EXP", "Zoom",
+                                     "Particle Optimizer", "Entity Optimizer", "Weather Optimizer",
                     "Animation Optimizer", "Smart Optimizer", "Chunk Optimizer",
                     "FPS Optimizer", "Extreme FPS"
                     -> new int[0];
@@ -482,7 +483,7 @@ public final class PulseScreen extends Screen {
             case "Auto Clicker" -> new String[]{"Интервал (тики)"};
             case "View Model" -> new String[]{
                     "Левая рука — масштаб",
-                                        "Левая рука — X",
+                    "Левая рука — X",
                     "Левая рука — Y",
                     "Левая рука — Z",
                     "Левая рука — поворот",
@@ -491,7 +492,7 @@ public final class PulseScreen extends Screen {
                     "Правая рука — Y",
                     "Правая рука — Z",
                     "Правая рука — поворот"
-                    };
+            };
             case "Attack Particle" -> new String[]{"Разброс", "Скорость частиц", "Кол-во частиц"};
             case "World Particle" -> new String[]{"Расстояние", "Скорость появления", "Кол-во частиц"};
             case "Jump Circle" -> new String[]{"Размер круга", "Скорость частиц", "Время жизни (сек)"};
