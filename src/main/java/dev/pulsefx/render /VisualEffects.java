@@ -1,3 +1,4 @@
+
 package dev.pulsefx.render;
 
 import dev.pulsefx.feature.Feature;
@@ -19,8 +20,6 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Random;
 
-// ФУНКЦИЯ VISUAL EFFECTS:
-// Управляет визуальными эффектами PulseFX: частицами, кольцами и ESP.
 public final class VisualEffects {
 
     private static final Random RANDOM = new Random();
@@ -259,8 +258,6 @@ public final class VisualEffects {
         }
     }
 
-    // ФУНКЦИЯ TRAILS:
-    // Создаёт частицы, линию или ленту между предыдущей и текущей позицией.
     private static void updateTrails(MinecraftClient mc) {
         Feature trails = get("Trails");
 
@@ -310,7 +307,6 @@ public final class VisualEffects {
         lastPlayerZ = z;
     }
 
-    // TRAILS — PARTICLES: рассеянные частицы по пройденному отрезку.
     private static void spawnTrailParticles(
             MinecraftClient mc, int count,
             double dx, double dy, double dz, double distance, double width, double speed
@@ -327,7 +323,6 @@ public final class VisualEffects {
         }
     }
 
-    // TRAILS — LINE: ровная центральная линия за игроком.
     private static void spawnTrailLine(
             MinecraftClient mc, int count,
             double dx, double dy, double dz, double distance, double speed
@@ -346,7 +341,6 @@ public final class VisualEffects {
         }
     }
 
-    // TRAILS — RIBBON: две параллельные полосы частиц по сторонам движения.
     private static void spawnTrailRibbon(
             MinecraftClient mc, int count,
             double dx, double dy, double dz, double distance, double width, double speed
@@ -374,8 +368,6 @@ public final class VisualEffects {
         }
     }
 
-    // ФУНКЦИЯ ATTACK PARTICLE:
-    // Создаёт всплеск частиц вокруг атакованной сущности.
     private static void burst(Entity entity, Feature feature) {
         MinecraftClient mc = MinecraftClient.getInstance();
 
@@ -408,8 +400,6 @@ public final class VisualEffects {
         }
     }
 
-    // ФУНКЦИЯ VISUAL EFFECTS:
-    // Создаёт частицу с заданной скоростью движения.
     private static void spawnStyle(
             MinecraftClient mc,
             Feature feature,
@@ -431,20 +421,14 @@ public final class VisualEffects {
                 vx * .35, Math.abs(vy) * .25, vz * .35);
     }
 
-    // ФУНКЦИЯ WORLD PARTICLE:
-    // Рассчитывает интервал появления частиц с учётом скорости настройки.
     private static int interval(Feature feature, int base) {
         return Math.max(1, (int) Math.round(base / feature.speed()));
     }
 
-    // ОБЩАЯ ФУНКЦИЯ:
-    // Получает настройку функции по её названию.
     private static Feature get(String name) {
         return FeatureManager.find(name).orElse(null);
     }
 
-    // ФУНКЦИЯ JUMP CIRCLE:
-    // Хранит координаты, радиус, количество точек и возраст кольца.
     private static final class JumpRing {
         private final double x, y, z, maxRadius;
         private final int points;
@@ -464,4 +448,4 @@ public final class VisualEffects {
             this.points = points;
         }
     }
-          }
+}
